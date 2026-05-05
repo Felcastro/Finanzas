@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas</title>
+</head>
+<body>
+    <h2>Registro de Gastos</h2>
+
+<form id="gastoForm">
+    <input type="date" id="fecha" required>
+    
+    <input type="text" id="descripcion" placeholder="Descripción del gasto" required>
+    
+    <input type="number" id="monto" placeholder="Monto" required>
+    
+    <select id="categoria" required>
+        <option value="">Seleccione categoría</option>
+        <option>Comida</option>
+        <option>Transporte</option>
+        <option>Servicios</option>
+        <option>Ocio</option>
+        <option>Otros</option>
+    </select>
+    
+    <button type="submit">Agregar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Descripción</th>
+            <th>Monto</th>
+            <th>Categoría</th>
+        </tr>
+    </thead>
+    <tbody id="tablaGastos"></tbody>
+</table>
+
+
+</body>
+</html>
