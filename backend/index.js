@@ -1,13 +1,15 @@
 const express = require('express')
-const app = express()
-const router = require('./routes/router')
 const cors = require('cors')
+const router = require('./routes/router')
+
+const app = express()
 
 app.use(cors())
-app.listen(3000, ()=> {
-    console.log('cree un servidor web')
-})
-
+app.use(express.json())
 app.use('/api', router)
 
-module.exports = router
+app.listen(3000, () => {
+    console.log('Servidor corriendo en http://localhost:3000')
+})
+
+module.exports = app
