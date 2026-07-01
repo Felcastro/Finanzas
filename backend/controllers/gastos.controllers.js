@@ -51,6 +51,7 @@ class gastosController {
         }
     }
 
+<<<<<<< HEAD
     static async getResumen(req, res) {
         try {
             const resumen = await model.getResumen();
@@ -64,3 +65,8 @@ class gastosController {
 }
 
 module.exports = gastosController
+=======
+}
+
+module.exports = gastosController
+>>>>>>> 1030995eb8bb5606b4cc0acdab24a977fd58f330

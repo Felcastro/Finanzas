@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const API_URL = 'http://localhost:3000/api'
 
 const form = document.getElementById('gastoForm')
@@ -114,6 +115,24 @@ tablaGastos.addEventListener('click', evento => {
     const boton = evento.target.closest('.btn-eliminar')
     if (boton) {
         eliminarTransaccion(boton.dataset.id)
+=======
+let registro = document.getElementById('registro');
+fetch('http://localhost:3000/api/registro').then(datos => datos.json()).then(data => {
+
+    for (i = 0; i <= 5; i++) {
+        registro.data[i] += `<div class="fila">
+                               <div> ${data[i].nombre}</div>
+                               <div> ${data[i].descripcion}</div>
+                               <div> ${data[i].monto}</div>
+                            </div>`
+
+
+        registro.innerHTML += `<div class="fila">
+            <div> ${ registro.data[i].nombre }</div>
+                <div> ${registro.data[i].descripcion}</div>
+                         </div>`
+
+>>>>>>> 1030995eb8bb5606b4cc0acdab24a977fd58f330
     }
 })
 
