@@ -58,6 +58,10 @@
             margin-bottom: 15px;
         }
 
+        .form-row-single {
+            grid-template-columns: 1fr;
+        }
+
         .form-group {
             display: flex;
             flex-direction: column;
@@ -183,6 +187,36 @@
         .badge-otros {
             background-color: #dfe6e9;
             color: #2d3436;
+        }
+
+        .badge-salario {
+            background-color: #55efc4;
+            color: #00b894;
+        }
+
+        .badge-ingreso {
+            background-color: #55efc4;
+            color: #00875a;
+        }
+
+        .badge-gasto {
+            background-color: #ff7675;
+            color: #b71540;
+        }
+
+        /* Boton para eliminar un movimiento */
+        .btn-eliminar {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-eliminar:hover {
+            background-color: #ffe0e0;
         }
 
         /* Resumen financiero */
