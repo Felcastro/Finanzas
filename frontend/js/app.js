@@ -47,6 +47,20 @@ function renderizarTabla(transacciones) {
     `).join('')
 }
 
+async function cargarResumen() {
+    try {
+        const respuesta = await fetch(`${API_URL}/resumen`)
+        const resumen = await respuesta.json()
+
+        document.getElementById('totalIngresos').textContent = formatoMoneda.format(resumen.totalIngresos)
+        document.getElementById('totalGastos').textContent = formatoMoneda.format(resumen.totalGastos)
+        document.getElementById('balance').textContent = formatoMoneda.format(resumen.balance)
+        document.getElementById('gastosMes').textContent = formatoMoneda.format(resumen.gastosMes)
+    } catch (error) {
+        console.error('Error al cargar el resumen:', error)
+    }
+}
+
 async function agregarTransaccion(evento) {
     evento.preventDefault()
 
@@ -71,6 +85,7 @@ async function agregarTransaccion(evento) {
 
         form.reset()
         await cargarTransacciones()
+        await cargarResumen()
     } catch (error) {
         console.error(error)
         alert('Ocurrió un error al guardar el movimiento')
@@ -86,6 +101,7 @@ async function eliminarTransaccion(id) {
         }
 
         await cargarTransacciones()
+        await cargarResumen()
     } catch (error) {
         console.error(error)
         alert('Ocurrió un error al eliminar el movimiento')
@@ -102,3 +118,4 @@ tablaGastos.addEventListener('click', evento => {
 })
 
 cargarTransacciones()
+cargarResumen()
