@@ -35,6 +35,22 @@ class gastosController {
         }
     }
 
+    static async deleteGasto(req, res) {
+        try {
+            const { id } = req.params
+            const eliminado = await model.deleteGasto(id)
+
+            if (!eliminado) {
+                return res.status(404).json({ mensaje: 'Transaccion no encontrada' })
+            }
+
+            res.json({ mensaje: 'Transaccion eliminada correctamente' })
+        } catch (error) {
+            console.error('Error al eliminar la transaccion:', error)
+            res.status(500).json({ mensaje: 'Error al eliminar la transaccion' })
+        }
+    }
+
 }
 
 module.exports = gastosController

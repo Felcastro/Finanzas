@@ -16,6 +16,11 @@ class gastosModel {
         return { id: result.insertId, tipo, descripcion, monto, categoria, fecha }
     }
 
+    static async deleteGasto(id) {
+        const [result] = await db.query('DELETE FROM transacciones WHERE id = ?', [id])
+        return result.affectedRows > 0
+    }
+
 }
 
 module.exports = gastosModel
