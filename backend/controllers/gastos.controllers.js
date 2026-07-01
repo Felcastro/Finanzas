@@ -51,6 +51,16 @@ class gastosController {
         }
     }
 
+    static async getResumen(req, res) {
+        try {
+            const resumen = await model.getResumen();
+            res.json(resumen)
+        } catch (error) {
+            console.error('Error al obtener el resumen:', error)
+            res.status(500).json({ mensaje: 'Error al obtener el resumen' })
+        }
+    }
+
 }
 
 module.exports = gastosController

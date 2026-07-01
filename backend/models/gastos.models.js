@@ -21,6 +21,32 @@ class gastosModel {
         return result.affectedRows > 0
     }
 
+    static async getResumen() {
+        const [[totales]] = await db.query(`
+            SELECT
+                COALESCE(SUM(CASE WHEN tipo = 'ingreso' THEN monto ELSE 0 END), 0) AS totalIngresos,
+                COALESCE(SUM(CASE WHEN tipo = 'gasto' THEN monto ELSE 0 END), 0) AS totalGastos,
+                COUNT(*) AS totalRegistros
+            FROM transacciones
+        `)
+
+        const [[gastosMes]] = await db.query(`
+            SELECT COALESCE(SUM(monto), 0) AS gastosMes
+            FROM transacciones
+            WHERE tipo = 'gasto'
+              AND MONTH(fecha) = MONTH(CURDATE())
+              AND YEAR(fecha) = YEAR(CURDATE())
+        `)
+
+        return {
+            totalIngresos: Number(totales.totalIngresos),
+            totalGastos: Number(totales.totalGastos),
+            balance: Number(totales.totalIngresos) - Number(totales.totalGastos),
+            gastosMes: Number(gastosMes.gastosMes),
+            totalRegistros: totales.totalRegistros
+        }
+    }
+
 }
 
 module.exports = gastosModel
